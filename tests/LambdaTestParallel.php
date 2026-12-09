@@ -61,10 +61,10 @@ public function setupLambdatest($bName, $VName, $osName)
 			$element4->click();
 			
 			self::$driver->wait(10, 500)->until(function($driver) {
-		   	$elements = $driver->findElements(WebDriverBy::cssSelector("li:nth-child(6) span"));
+		   	$elements = $driver->findElements(WebDriverBy::xpath("//input[@name='li6']/following-sibling::span"));
 		   	return count($elements) > 0;
 			});
-			$element5 = self::$driver->findElement(WebDriverBy::cssSelector("li:nth-child(6) span"));
+			$element5 = self::$driver->findElement(WebDriverBy::xpath("//input[@name='li6']/following-sibling::span"));
 			$this->assertEquals($itemName, $element5->getText());
 			self::$driver->executeScript("lambda-status=passed");	
        		}
@@ -73,6 +73,7 @@ public function setupLambdatest($bName, $VName, $osName)
 		echo "ErrorIN ".$e->getTraceAsString();
 		echo "Message: " .$e->getMessage();
 		self::$driver->executeScript("lambda-status=failed");
+		throw $e;
 		}
 	}
 
